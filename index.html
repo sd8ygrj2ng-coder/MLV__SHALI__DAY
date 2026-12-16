@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141e46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MLV — Shali Day" />
+  <link rel="icon" type="image/jpeg" href="./96F39708-099C-4CAE-9087-C312645ADAD1.jpeg" />
+  <link rel="apple-touch-icon" href="./96F39708-099C-4CAE-9087-C312645ADAD1.jpeg" />
+  <title>MLV — Shali Day</title>
+  <script>
+    (function () {
+      const iconUrl = new URL("./96F39708-099C-4CAE-9087-C312645ADAD1.jpeg", window.location.href).href;
+      const manifest = {
+        name: "MLV — Shali Day",
+        short_name: "Shali Day",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0d1430",
+        theme_color: "#141e46",
+        icons: [
+          {
+            src: iconUrl,
+            sizes: "192x192",
+            type: "image/jpeg"
+          },
+          {
+            src: iconUrl,
+            sizes: "512x512",
+            type: "image/jpeg"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-top: #15214d;
+      --bg-bottom: #0d1430;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text-light: #ffffff;
+      --text-muted-light: #cbd5e1;
+      --text-dark: #0f172a;
+      --text-muted-dark: #475569;
+      --accent: #2563eb;
+      --accent-2: #16a34a;
+      --danger: #dc2626;
+      --border-light: rgba(255, 255, 255, 0.14);
+      --border-dark: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      color: var(--text-light);
+      padding: 24px 14px 96px;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-icon-wrap {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 8px 0 12px;
+      font-size: 15px;
+      color: var(--text-muted-light);
+    }
+
+    .version-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .card {
+      background: var(--surface);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--text-muted-dark);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    input, select, button {
+      font: inherit;
+      border-radius: 12px;
+    }
+
+    input[type="text"],
+    input[type="time"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border-dark);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 15px;
+    }
+
+    input[type="text"]:focus,
+    input[type="time"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: var(--surface-soft);
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    button.success {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    button.danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted-dark);
+      margin-top: 3px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      padding: 11px 12px;
+      border-radius: 12px;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      color: var(--text-dark);
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--text-muted-dark);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .plan-card {
+      background: var(--surface-soft);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .plan-card.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .plan-limit {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+
+    .plan-note {
+      font-size: 11px;
+      color: var(--text-muted-dark);
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted-dark);
+    }
+
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #141e46;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px 12px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border-radius: 14px;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-icon-wrap">
+        <img
+          src="./96F39708-099C-4CAE-9087-C312645ADAD1.jpeg"
+          alt="MLV Shali Day"
+          onerror="this.outerHTML='<span style=&quot;font-size:36px&quot;>📅</span>'"
+        />
+      </div>
+      <h1 class="hero-title">MLV<br />Shali Day</h1>
+      <p class="hero-sub">Твой день начинается здесь</p>
+      <div class="version-pill" id="versionBadge">Рабочая версия v2.1 · FREE (0/15)</div>
+    </header>
+
+    <!-- Вкладка 1: Главная -->
+    <section id="tab-home" class="tab-page active">
+      <div class="card">
+        <h2>Добро пожаловать!</h2>
+        <p class="card-desc">Запиши всё важное на сегодня.</p>
+
+        <div class="field">
+          <input id="quickTaskInput" type="text" placeholder="Напиши, что нужно сделать..." />
+        </div>
+
+        <div class="field">
+          <label for="quickTaskTime">Время задачи (необязательно)</label>
+          <input id="quickTaskTime" type="time" />
+        </div>
+
+        <div class="row">
+          <button style="flex:1" onclick="addTaskFromHome()">Добавить в задачи</button>
+          <button class="secondary" onclick="switchTab('tasks')">Все задачи</button>
+        </div>
+        <div class="msg" id="homeMsg"></div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-val" id="statTasks">0 / 15</div>
+            <div class="stat-lbl">Лимит задач</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val" id="statDone">0</div>
+            <div class="stat-lbl">Выполнено</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val" id="statReminders">0</div>
+            <div class="stat-lbl">Напоминаний</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладка 2: Задачи -->
+    <section id="tab-tasks" class="tab-page">
+      <div class="card">
+        <h2>Задачи</h2>
+        <p class="card-desc">Список задач на день с учётом лимита твоего тарифа.</p>
+        <div class="row">
+          <input id="taskInput" type="text" placeholder="Напиши, что нужно сделать..." />
+          <input id="taskTime" type="time" style="max-width:140px" />
+          <button onclick="addTaskFromList()">Добавить</button>
+        </div>
+        <div class="msg" id="taskMsg"></div>
+        <div class="list" id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- Вкладка 3: Напоминания -->
+    <section id="tab-reminders" class="tab-page">
+      <div class="card">
+        <h2>Напоминания</h2>
+        <p class="card-desc">Отмечай важные моменты и время.</p>
+        <div class="row">
+          <input id="remText" type="text" placeholder="Текст напоминания" />
+          <input id="remTime" type="time" style="max-width:140px" />
+          <button onclick="addReminder()">Сохранить</button>
+        </div>
+        <div class="list" id="remList"></div>
+      </div>
+    </section>
+
+    <!-- Вкладка 4: Тарифы -->
+    <section id="tab-plans" class="tab-page">
+      <div class="card">
+        <h2>Тарифы</h2>
+        <p class="card-desc">Лимиты задач: Free — 15, Plus — 30, Pro — 100.</p>
+        <div class="plans-grid">
+          <div class="plan-card" id="card-free">
+            <div class="plan-name">Free</div>
+            <div class="plan-limit">15</div>
+            <div class="plan-note">задач</div>
+          </div>
+          <div class="plan-card" id="card-plus">
+            <div class="plan-name">Plus</div>
+            <div class="plan-limit">30</div>
+            <div class="plan-note">задач</div>
+          </div>
+          <div class="plan-card" id="card-pro">
+            <div class="plan-name">Pro</div>
+            <div class="plan-limit">100</div>
+            <div class="plan-note">задач</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label for="codeInput">Код активации</label>
+          <div class="row">
+            <input id="codeInput" type="text" placeholder="Введите код активации" />
+            <button class="success" onclick="applyCode()">Активировать</button>
+          </div>
+          <div class="msg" id="codeMsg"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Нижняя навигация: 4 вкладки -->
+  <nav class="nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span>🏠</span>
+      <span>Главная</span>
+    </button>
+    <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">
+      <span>☰</span>
+      <span>Задачи</span>
+    </button>
+    <button class="nav-btn" id="nav-reminders" onclick="switchTab('reminders')">
+      <span>🔔</span>
+      <span>Напоминания</span>
+    </button>
+    <button class="nav-btn" id="nav-plans" onclick="switchTab('plans')">
+      <span>💎</span>
+      <span>Тарифы</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "mlv_shali_day_v21_state";
+    const LIMITS = { free: 15, plus: 30, pro: 100 };
+
+    const ACTIVATION_CODES = {
+      "PLUS30": "plus",
+      "PRO100": "pro",
+      "FREE15": "free"
+    };
+
+    let state = {
+      plan: "free",
+      tasks: [],
+      reminders: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            plan: LIMITS[parsed.plan] ? parsed.plan : "free",
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            reminders: Array.isArray(parsed.reminders) ? parsed.reminders : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getLimit() {
+      return LIMITS[state.plan] || 15;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
+
+      const page = document.getElementById(`tab-${tabName}`);
+      const btn = document.getElementById(`nav-${tabName}`);
+      if (page) page.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function createTask(text, time, msgEl) {
+      const cleanText = text.trim();
+      const limit = getLimit();
+      if (!cleanText) {
+        if (msgEl) msgEl.textContent = "Напиши текст задачи.";
+        return false;
+      }
+      if (state.tasks.length >= limit) {
+        if (msgEl) {
+          msgEl.textContent = `Достигнут лимит тарифа ${state.plan.toUpperCase()} (${limit} задач). Активируйте код во вкладке «Тарифы».`;
+        }
+        return false;
+      }
+      state.tasks.unshift({
+        id: Date.now(),
+        text: cleanText,
+        time: time || "",
+        done: false
+      });
+      if (msgEl) msgEl.textContent = "Задача добавлена.";
+      saveState();
+      render();
+      return true;
+    }
+
+    function addTaskFromHome() {
+      const input = document.getElementById("quickTaskInput");
+      const timeEl = document.getElementById("quickTaskTime");
+      const msg = document.getElementById("homeMsg");
+      if (createTask(input.value, timeEl.value, msg)) {
+        input.value = "";
+        timeEl.value = "";
+      }
+    }
+
+    function addTaskFromList() {
+      const input = document.getElementById("taskInput");
+      const timeEl = document.getElementById("taskTime");
+      const msg = document.getElementById("taskMsg");
+      if (createTask(input.value, timeEl.value, msg)) {
+        input.value = "";
+        timeEl.value = "";
+      }
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find((item) => item.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        render();
+      }
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter((item) => item.id !== id);
+      saveState();
+      render();
+    }
+
+    function addReminder() {
+      const textEl = document.getElementById("remText");
+      const timeEl = document.getElementById("remTime");
+      const text = textEl.value.trim();
+      if (!text) return;
+
+      state.reminders.unshift({
+        id: Date.now(),
+        text,
+        time: timeEl.value || "--:--"
+      });
+      textEl.value = "";
+      timeEl.value = "";
+      saveState();
+      render();
+    }
+
+    function deleteReminder(id) {
+      state.reminders = state.reminders.filter((item) => item.id !== id);
+      saveState();
+      render();
+    }
+
+    function applyCode() {
+      const input = document.getElementById("codeInput");
+      const msg = document.getElementById("codeMsg");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        msg.textContent = "Введите код активации.";
+        return;
+      }
+
+      const targetPlan = ACTIVATION_CODES[code];
+      if (!targetPlan) {
+        msg.textContent = "Код не найден.";
+        return;
+      }
+
+      state.plan = targetPlan;
+      input.value = "";
+      msg.textContent = `Активирован тариф ${targetPlan.toUpperCase()} (${LIMITS[targetPlan]} задач).`;
+      saveState();
+      render();
+    }
+
+    function render() {
+      const limit = getLimit();
+      const count = state.tasks.length;
+      const doneCount = state.tasks.filter((t) => t.done).length;
+
+      document.getElementById("versionBadge").textContent =
+        `Рабочая версия v2.1 · ${state.plan.toUpperCase()} (${count}/${limit})`;
+      document.getElementById("statTasks").textContent = `${count} / ${limit}`;
+      document.getElementById("statDone").textContent = String(doneCount);
+      document.getElementById("statReminders").textContent = String(state.reminders.length);
+
+      ["free", "plus", "pro"].forEach((p) => {
+        const card = document.getElementById(`card-${p}`);
+        if (card) card.classList.toggle("active", state.plan === p);
+      });
+
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = state.tasks.length
+        ? state.tasks
+            .map(
+              (t) => `
+              <div class="item">
+                <div class="item-main">
+                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})" />
+                  <span class="${t.done ? "done" : ""}">
+                    ${t.time ? `<strong>${escapeHtml(t.time)}</strong> · ` : ""}${escapeHtml(t.text)}
+                  </span>
+                </div>
+                <button class="danger" onclick="deleteTask(${t.id})">Удалить</button>
+              </div>`
+            )
+            .join("")
+        : `<div class="msg">Задач пока нет.</div>`;
+
+      const remList = document.getElementById("remList");
+      remList.innerHTML = state.reminders.length
+        ? state.reminders
+            .map(
+              (r) => `
+              <div class="item">
+                <div class="item-main">
+                  <strong>${escapeHtml(r.time)}</strong>
+                  <span>${escapeHtml(r.text)}</span>
+                </div>
+                <button class="danger" onclick="deleteReminder(${r.id})">Удалить</button>
+              </div>`
+            )
+            .join("")
+        : `<div class="msg">Напоминаний пока нет.</div>`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
